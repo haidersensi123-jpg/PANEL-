@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>HAIDER HACK PANEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--t:#f2f2f2;--m:#9a9aa5;--a:#ff2d2d;--b:#ff8a00;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:500 17px Rajdhani,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0a0a0c;z-index:25}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#ff2d2d33,transparent 40%),radial-gradient(circle at 80% 70%,#ff8a0033,transparent 40%),linear-gradient(#ffffff09 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/40px 40px;animation:bg 14s linear infinite alternate}
+@keyframes bg{to{background-position:60px 40px,-40px -30px,0 40px,40px 0}}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.noanim *,.noanim::after{animation:none!important;transition:none!important}
+a{color:var(--b);text-decoration:none}h1,h2,h3,.logo,.btn,b{font-family:Orbitron,sans-serif}h2{margin:.2em 0 .6em}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0a0a0cea;backdrop-filter:blur(10px);border-bottom:1px solid #ff2d2d66}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px var(--a));letter-spacing:1px}
+.big{font-size:clamp(26px,6vw,52px)}.sp{flex:1}#bg{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.lay{display:flex}.side{width:230px;flex:none;padding:14px;position:sticky;top:calc(56px + env(safe-area-inset-top,0px));align-self:flex-start;height:calc(100vh - 56px);overflow:auto}
+.noside .side{display:none}.side a{display:block;padding:10px 12px;margin-bottom:6px;border-radius:10px;color:var(--t);border:1px solid transparent;transition:.2s}
+.side a:hover,.side a.on{border-color:var(--a);background:#ff2d2d22;box-shadow:0 0 12px #ff2d2d66;transform:translateX(4px)}
+main{flex:1;min-width:0;padding:18px;animation:in .45s}
+.card{background:#ffffff0d;backdrop-filter:blur(12px);border:1px solid #ffffff1f;border-radius:14px;padding:16px;transition:.25s;animation:in .5s}
+.card:hover{border-color:var(--a);box-shadow:0 0 18px #ff2d2d55;transform:translateY(-3px)}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:14px}.m{color:var(--m)}
+.btn{display:inline-block;border:1px solid var(--a);background:linear-gradient(135deg,#ff2d2d44,#ff8a0044);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;cursor:pointer;box-shadow:0 0 10px #ff2d2d77;transition:.2s}
+.btn:hover{box-shadow:0 0 24px var(--b);transform:scale(1.04)}.sm{padding:5px 10px;font-size:12px}
+input,select,textarea{background:#000a;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:9px;font:inherit;width:100%}input[type=color]{padding:2px;height:38px}
+label{font-size:13px;color:var(--m);display:block;margin:9px 0 3px}
+.sw{width:54px;height:27px;border-radius:20px;border:1px solid var(--a);background:#000;position:relative;cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;top:2px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--m);transition:.25s}.sw.on{box-shadow:0 0 14px var(--a)}.sw.on::after{left:28px;background:var(--b)}
+canvas{width:100%;background:#050507;border:1px solid var(--a);border-radius:12px;display:block;box-shadow:0 0 20px #ff2d2d44}
+.arena{position:relative;height:320px;border:1px solid var(--a);border-radius:12px;background:#050507;overflow:hidden;cursor:crosshair;margin:12px 0}.c{text-align:center;margin-top:140px}
+.tg{position:absolute;width:42px;height:42px;border-radius:50%;background:radial-gradient(#fff 12%,var(--a) 14% 40%,#fff 42% 55%,var(--a) 57%);box-shadow:0 0 14px var(--a);cursor:pointer}
+.hero{text-align:center;padding:34px 16px;background:linear-gradient(135deg,#ff2d2d33,#0008 60%,#ff8a0033)}.hero h1{font-size:clamp(20px,4vw,34px);margin:.4em 0}
+.stats{max-width:520px;margin:18px auto}.stats div{background:#0007;border:1px solid #ff2d2d55;border-radius:12px;padding:12px}.stats b{display:block;font-size:28px;color:var(--b)}
+.bar{height:12px;background:#000;border:1px solid #ffffff33;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 10px var(--a);transition:width .3s}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ffffff1a;text-align:left}td input{padding:5px;width:80px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0}
+footer{padding:20px;text-align:center;border-top:1px solid #ff2d2d44;margin-top:20px;color:var(--m)}footer a{margin:0 8px}
+#ts{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60}.t{background:#111;border-left:4px solid var(--b);padding:10px 14px;margin-top:8px;border-radius:8px;box-shadow:0 0 14px #ff2d2d77;animation:in .3s}
+#ld{position:fixed;inset:0;background:#000;z-index:99;display:grid;place-items:center;text-align:center;transition:opacity .5s}
+.sn{width:54px;height:54px;border:4px solid #333;border-top-color:var(--a);border-right-color:var(--b);border-radius:50%;margin:14px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:800px){#bg{display:block}.side{position:fixed;left:-250px;top:0;height:100%;z-index:30;background:#0d0d10;transition:.3s;padding-top:70px}.side.o{left:0}}
+</style></head><body>
+<div id="ld"><div><div class="logo big">HAIDER HACK PANEL</div><div class="sn"></div><span class="m">LOADING SYSTEMS…</span></div></div>
+<div class="top"><button id="bg" aria-label="Menu">☰</button><a class="logo" href="#home">HAIDER HACK PANEL</a><span class="sp"></span><span id="acct"></span></div>
+<div class="lay" id="app"><nav class="side" id="sd"></nav><div style="flex:1;min-width:0"><main id="mn"></main>
+<footer><a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms and Conditions</a><a href="#disclaimer">Disclaimer</a><p>© 2026 Haider Hack Panel · Fan-made demo, not affiliated with Garena or Free Fire.</p></footer></div></div>
+<div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),S=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},Wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DB0={Samsung:{"Galaxy S23":98,"Galaxy A54":90,"Galaxy A14":82},Oppo:{"Reno 10":92,"A57":84},Vivo:{"V27":91,"Y20":80},Realme:{"Realme 11 Pro":94,"Narzo 50":86},Xiaomi:{"Xiaomi 13":99,"Poco X5":93},Redmi:{"Note 12":90,"Redmi 10":83},Infinix:{"Zero 30":91,"Hot 30":84},Tecno:{"Camon 20":90,"Spark 10":82},iPhone:{"iPhone 14":100,"iPhone 11":95,"iPhone SE":88},OnePlus:{"OnePlus 11":101,"Nord CE 3":94}};
+let db=S('hhp_db',DB0),users=S('hhp_users',[]),me=S('hhp_me',null),flags=S('hhp_flags',{aim:1,wall:1}),pref=S('hhp_pref',{acc:'#ff2d2d',col:'#ff2d2d',fov:90,n:1,an:1}),news=S('hhp_news',['v1.0 – Panel launched','Sensitivity database expanded to 10 brands','Headshot training mode added']);
+const sv=()=>{Wr('hhp_db',db);Wr('hhp_users',users);Wr('hhp_flags',flags);Wr('hhp_pref',pref);Wr('hhp_news',news)};
+const toast=m=>{if(pref.n===0)return;const d=document.createElement('div');d.className='t';d.textContent='⚡ '+m;$('#ts').append(d);setTimeout(()=>d.remove(),3000)};
+const applyPref=()=>{document.documentElement.style.setProperty('--a',pref.acc);document.body.classList.toggle('noanim',!pref.an)};
+const F=[['aimbot','🎯','Aimbot Demo','Simulated target tracking, visual only'],['wallhack','👁','Wallhack Visual Demo','Standalone highlight simulation'],['training','⏱','Headshot Training','Reaction and accuracy drills'],['sens','📱','Sensitivity','10 brands, 6 scope values'],['dpi','📐','DPI Calculator','PPI and density info'],['compat','✅','Compatibility','Device tiers and refresh tips']];
+const OPEN=['home','login','register','about','contact','privacy','terms','disclaimer'];
+const H=async s=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(s)}};
+const sw=(id,on)=>`<button class="sw ${on?'on':''}" id="${id}" aria-label="toggle"></button>`;
+const best=()=>Math.max(0,...S('hhp_hist',[]).map(r=>r[1]));
+const brandOpts=()=>Object.keys(db).map(o=>`<option>${o}</option>`).join('');
+const TX={about:'Haider Hack Panel is an independent, fan-made gaming dashboard with simulated demos, practice tools and sensitivity helpers for mobile players.',contact:'Questions or feedback? Email support@haiderpanel.example (placeholder address for this demo).',privacy:'This demo stores accounts, preferences and practice history only in your own browser (localStorage). Nothing is sent to a server.',terms:'Use this panel for entertainment and practice only. Settings are suggestions and results vary by device. The service is provided as is.',disclaimer:'Haider Hack Panel is not affiliated with Garena or Free Fire. It contains no game files, cheats or injectors. The Aimbot and Wallhack pages are standalone visual simulations and cannot affect any game.'};
+
+/* canvas simulation for aimbot (a) and wallhack (w) demos */
+function sim(mode){const c=$('#cv'),x=c.getContext('2d');c.width=800;c.height=420;
+const T=[...Array(5)].map((_,i)=>({x:80+i*150,y:150+Math.random()*180,vx:(Math.random()<.5?-1:1)*(.8+Math.random()),vy:Math.random()-.5}));
+let ch={x:400,y:210},acc=30,k=0;const s=$('#sw'),on=()=>s.classList.contains('on');
+s.onclick=()=>{s.classList.toggle('on');toast((mode=='a'?'Aimbot':'Wallhack')+' demo '+(on()?'ON':'OFF'))};
+$('#col').oninput=e=>{pref.col=e.target.value;sv()};if(mode=='a')$('#fov').oninput=e=>{pref.fov=+e.target.value;sv()};
+const man=(t,hl,col)=>{x.fillStyle=hl?col:'#666';x.fillRect(t.x-11,t.y-10,22,44);x.beginPath();x.arc(t.x,t.y-20,9,0,7);x.fill();if(hl){x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=14;x.strokeRect(t.x-18,t.y-34,36,82);x.shadowBlur=0}};
+(function f(){if(!document.body.contains(c))return;k++;x.clearRect(0,0,800,420);const col=pref.col,o=on();
+T.forEach(t=>{t.x+=t.vx;t.y+=t.vy;if(t.x<30||t.x>770)t.vx*=-1;if(t.y<110||t.y>370)t.vy*=-1});
+if(mode=='w'){x.fillStyle='#2b2b32';x.fillRect(310,0,180,420);x.fillStyle='#555';x.font='20px Orbitron';x.fillText('WALL',365,215);
+T.forEach(t=>{const bh=t.x>290&&t.x<510;if(!bh)man(t,o,col);else if(o)man(t,1,col)});x.fillStyle='#2b2b3299';x.fillRect(310,0,180,420)}
+else{T.forEach(t=>man(t,0));let n=T[0],d=1e9;T.forEach(t=>{const q=Math.hypot(t.x-ch.x,t.y-ch.y);if(q<d){d=q;n=t}});
+if(o){ch.x+=(n.x-ch.x)*.12;ch.y+=(n.y-12-ch.y)*.12}else{ch.x=400+Math.sin(k/40)*250;ch.y=210+Math.cos(k/55)*120}
+x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.arc(ch.x,ch.y,pref.fov,0,7);x.stroke();
+x.beginPath();x.moveTo(ch.x-14,ch.y);x.lineTo(ch.x+14,ch.y);x.moveTo(ch.x,ch.y-14);x.lineTo(ch.x,ch.y+14);x.stroke();
+if(o){x.beginPath();x.arc(n.x,n.y-20,16,0,7);x.stroke()}
+acc+=((o?90+Math.sin(k/20)*6:30+Math.sin(k/15)*10)-acc)*.05;$('#ac').textContent=Math.round(acc)+'%';$('#ab').style.width=acc+'%'}
+requestAnimationFrame(f)})()}
+
+const P={
+home:[()=>`<section class="card hero"><div class="logo big">HAIDER HACK PANEL</div><h1>WELCOME TO HAIDER PANEL</h1><p class="m">A Free Fire–inspired gaming dashboard with simulated demos, practice tools and sensitivity helpers.</p><div class="g stats"><div><b id="on">0</b>Online now (demo)</div><div><b id="tot">0</b>Registered (demo)</div></div><a class="btn" href="#${me?'dashboard':'login'}">START DASHBOARD</a></section>
+<h2>Features</h2><div class="g">${F.map(f=>`<a class="card" href="#${f[0]}" style="color:inherit"><h3>${f[1]} ${f[2]}</h3><span class="m">${f[3]}</span></a>`).join('')}</div>
+<h2>Latest Updates</h2><div class="card">${news.map(n=>`<p>▸ ${esc(n)}</p>`).join('')}</div>`,()=>{let o=1200+Math.floor(Math.random()*300);const u=()=>{if(!$('#on'))return;o+=Math.floor(Math.random()*21)-10;$('#on').textContent=o.toLocaleString();$('#tot').textContent=(12480+users.length).toLocaleString();setTimeout(u,2200)};u()}],
+dashboard:[()=>`<h2>Dashboard</h2><div class="g"><div class="card"><span class="m">Player</span><h3>${esc(me.u)}</h3></div><div class="card"><span class="m">Best training score</span><h3>${best()}</h3></div><div class="card"><span class="m">Sessions played</span><h3>${S('hhp_hist',[]).length}</h3></div><div class="card"><span class="m">Device models in database</span><h3>${Object.values(db).reduce((a,b)=>a+Object.keys(b).length,0)}</h3></div></div><h2>Quick launch</h2><div class="g">${F.map(f=>`<a class="card" href="#${f[0]}" style="color:inherit"><h3>${f[1]} ${f[2]}</h3><span class="m">${f[3]}</span></a>`).join('')}</div>`],
+aimbot:[()=>!flags.aim?'<div class="card"><h2>Aimbot Demo</h2>This demo was disabled by an admin.</div>':`<h2>Aimbot Demo</h2><p class="m">Visual-only simulation with dummy targets. It is not connected to any game.</p><div class="g"><div class="card"><div class="row">Aimbot demo ${sw('sw',0)}</div><label>Accuracy indicator (demo)</label><b id="ac" style="font-size:26px;color:var(--b)">0%</b><div class="bar"><i id="ab" style="width:0"></i></div></div><div class="card"><label>Interface colour</label><input type="color" id="col" value="${pref.col}"><label>FOV circle size</label><input type="range" id="fov" min="40" max="200" value="${pref.fov}"></div></div><canvas id="cv"></canvas>`,()=>flags.aim&&sim('a')],
+wallhack:[()=>!flags.wall?'<div class="card"><h2>Wallhack Visual Demo</h2>This demo was disabled by an admin.</div>':`<h2>Wallhack Visual Demo</h2><p class="m">A standalone simulated environment: dummy characters walk behind a wall and are highlighted when the demo is ON.</p><div class="g"><div class="card"><div class="row">Highlight demo ${sw('sw',0)}</div></div><div class="card"><label>Highlight colour</label><input type="color" id="col" value="${pref.col}"></div></div><canvas id="cv"></canvas>`,()=>flags.wall&&sim('w')],
+training:[()=>`<h2>Headshot Training</h2><div class="g"><div class="card">Time <b id="tm">30</b>s</div><div class="card">Score <b id="sc">0</b></div><div class="card">Accuracy <b id="ac">0</b>%</div><div class="card">Avg reaction <b id="rt">0</b> ms</div></div><div id="ar" class="arena"><p class="c m">Press START, then click the targets.</p></div><button class="btn" id="st">START / RESTART</button><h3>Practice history</h3><div class="card" id="hi"></div>`,()=>{
+const ar=$('#ar');let t,hit,miss,rts=[],iv,ts;
+const hist=()=>{const h=S('hhp_hist',[]);$('#hi').innerHTML=h.length?`<table><tr><th>Date</th><th>Score</th><th>Acc</th><th>Reaction</th></tr>${h.slice(-8).reverse().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}%</td><td>${r[3]} ms</td></tr>`).join('')}</table>`:'No sessions yet.'};
+const ui=()=>{$('#tm').textContent=t;$('#sc').textContent=hit;const n=hit+miss;$('#ac').textContent=n?Math.round(hit/n*100):0;$('#rt').textContent=rts.length?Math.round(rts.reduce((a,b)=>a+b)/rts.length):0};
+const spawn=()=>{ar.innerHTML='';const d=document.createElement('div');d.className='tg';d.style.left=Math.random()*88+'%';d.style.top=Math.random()*78+'%';ts=performance.now();d.onclick=e=>{e.stopPropagation();rts.push(performance.now()-ts);hit++;ui();spawn()};ar.append(d)};
+ar.onclick=()=>{if(iv){miss++;ui()}};
+const end=()=>{clearInterval(iv);iv=0;ar.innerHTML='<p class="c">Session over</p>';const n=hit+miss,h=S('hhp_hist',[]);h.push([new Date().toLocaleDateString(),hit,n?Math.round(hit/n*100):0,$('#rt').textContent]);Wr('hhp_hist',h.slice(-30));hist();toast('Training complete: '+hit+' hits')};
+$('#st').onclick=()=>{clearInterval(iv);t=30;hit=0;miss=0;rts=[];ui();spawn();iv=setInterval(()=>{if(!document.body.contains(ar))return clearInterval(iv);if(--t<=0)end();else ui()},1000)};
+hist()}],
+sens:[()=>`<h2>Sensitivity Settings</h2><div class="g"><div class="card"><label>Mobile brand</label><select id="b">${brandOpts()}</select><label>Exact model</label><select id="m"></select><label>RAM (GB)</label><select id="r">${[3,4,6,8,12,16].map(v=>`<option ${v==8?'selected':''}>${v}</option>`).join('')}</select><label>Screen refresh rate (Hz)</label><select id="h">${[60,90,120,144].map(v=>`<option>${v}</option>`).join('')}</select><label>Play style</label><select id="s"><option>Balanced</option><option>Rusher</option><option>Sniper</option></select></div><div class="card"><h3>Recommended (0–200)</h3><div id="out"></div><p><button class="btn" id="cp">COPY SETTINGS</button></p></div></div><p class="m">Values are starting suggestions; fine-tune in training.</p>`,()=>{let v=[];
+const fm=()=>{$('#m').innerHTML=Object.keys(db[$('#b').value]||{}).map(o=>`<option>${esc(o)}</option>`).join('')};
+const calc=()=>{const base=(db[$('#b').value]||{})[$('#m').value]||90,r=+$('#r').value,h=+$('#h').value,s=$('#s').value;
+const g=base+(r>=12?5:r>=8?2:r<=4?-4:0)+(h>=120?-4:h>=90?-1:3)+({Rusher:8,Balanced:0,Sniper:-6}[s]);
+v=[['General',g],['Red Dot',g-4],['2X Scope',g-9],['4X Scope',g-15],['Sniper Scope',g-22],['Free Look',g-12]].map(a=>[a[0],Math.max(0,Math.min(200,Math.round(a[1])))]);
+$('#out').innerHTML=v.map(a=>`<div class="row"><span>${a[0]}</span><b>${a[1]}</b></div><div class="bar"><i style="width:${a[1]/2}%"></i></div>`).join('')};
+$('#b').onchange=()=>{fm();calc()};['m','r','h','s'].forEach(i=>$('#'+i).onchange=calc);fm();calc();
+$('#cp').onclick=async()=>{const txt=`${$('#b').value} ${$('#m').value}\n`+v.map(a=>a[0]+': '+a[1]).join('\n');try{await navigator.clipboard.writeText(txt);toast('Settings copied')}catch(e){toast('Copy blocked by browser – select the values manually')}}}],
+dpi:[()=>`<h2>DPI Calculator</h2><div class="g"><div class="card"><label>Mobile model (optional)</label><input id="dm" placeholder="e.g. Galaxy A54"><label>Resolution width (px)</label><input id="w" type="number" value="1080"><label>Resolution height (px)</label><input id="hh" type="number" value="2400"><label>Screen size (inches)</label><input id="z" type="number" step="0.1" value="6.4"></div><div class="card" id="o"></div></div>`,()=>{
+const c=()=>{const w=+$('#w').value,h=+$('#hh').value,z=+$('#z').value;if(!w||!h||!z)return $('#o').innerHTML='Enter all values.';const p=Math.hypot(w,h)/z,B=[[120,'ldpi'],[160,'mdpi'],[240,'hdpi'],[320,'xhdpi'],[480,'xxhdpi'],[640,'xxxhdpi']],bk=B.reduce((a,b)=>Math.abs(b[0]-p)<Math.abs(a[0]-p)?b:a);
+$('#o').innerHTML=`<h3>${esc($('#dm').value||'Your device')}</h3><div class="row"><span>Pixel density</span><b>${Math.round(p)} PPI</b></div><div class="row"><span>Android bucket</span><b>${bk[1]} (${bk[0]})</b></div><div class="row"><span>Width in dp</span><b>${Math.round(Math.min(w,h)/(bk[0]/160))} dp</b></div><p class="m">Higher DPI means a sharper but smaller UI. Many players keep the stock DPI, because changing it can break layouts. Suggestions: use stock DPI for stability, raise in-game graphics only if your device holds a steady frame rate, and test any change in training before ranked play.</p>`};
+['w','hh','z','dm'].forEach(i=>$('#'+i).oninput=c);c()}],
+compat:[()=>`<h2>Mobile Compatibility</h2><div class="card"><div class="g"><div><label>Brand</label><select id="b"><option value="">All</option>${brandOpts()}</select></div><div><label>Search model</label><input id="q" placeholder="Type to filter"></div></div><div id="t"></div></div>`,()=>{
+const r=()=>{const b=$('#b').value,q=$('#q').value.toLowerCase();let h='';Object.keys(db).forEach(k=>{if(b&&b!=k)return;Object.keys(db[k]).forEach(m=>{if(q&&!(k+' '+m).toLowerCase().includes(q))return;const v=db[k][m];h+=`<tr><td>${k}</td><td>${esc(m)}</td><td>${v>=95?'Flagship':v>=88?'Mid-range':'Entry'}</td><td>${v>=95?'90–120 Hz':v>=88?'60–90 Hz':'60 Hz'}</td></tr>`})});$('#t').innerHTML=`<table><tr><th>Brand</th><th>Model</th><th>Tier</th><th>Suggested refresh</th></tr>${h||'<tr><td colspan=4>No match</td></tr>'}</table>`};
+$('#b').onchange=r;$('#q').oninput=r;r()}],
+profile:[()=>`<h2>User Profile</h2><div class="card"><h3>${esc(me.u)}</h3><p class="m">${esc(me.e||'No email (guest)')}</p><p>Role: ${me.admin?'Admin':'Player'}</p><p>Best score: ${best()}</p><a class="btn" href="#logout">LOGOUT</a></div>`],
+settings:[()=>`<h2>Settings</h2><div class="card"><label>Accent colour</label><select id="ac"><option value="#ff2d2d">Neon red</option><option value="#ff8a00">Neon orange</option><option value="#ff0a54">Crimson</option></select><div class="row">Animated background ${sw('an',pref.an)}</div><div class="row">Notification popups ${sw('nt',pref.n!==0)}</div><button class="btn" id="rs">RESET ALL LOCAL DATA</button></div>`,()=>{$('#ac').value=pref.acc;$('#ac').onchange=e=>{pref.acc=e.target.value;applyPref();sv();toast('Accent updated')};
+$('#an').onclick=e=>{e.target.classList.toggle('on');pref.an=e.target.classList.contains('on')?1:0;applyPref();sv()};$('#nt').onclick=e=>{e.target.classList.toggle('on');pref.n=e.target.classList.contains('on')?1:0;sv()};
+$('#rs').onclick=()=>{if(confirm('Delete all demo data in this browser?')){try{localStorage.clear()}catch(e){}location.hash='home';location.reload()}}}],
+admin:[()=>`<h2>Admin Panel</h2><div class="g"><div class="card"><span class="m">Users</span><h3>${users.length}</h3></div><div class="card"><span class="m">Models</span><h3>${Object.values(db).reduce((a,b)=>a+Object.keys(b).length,0)}</h3></div><div class="card"><span class="m">Training sessions</span><h3>${S('hhp_hist',[]).length}</h3></div></div>
+<div class="g"><div class="card"><h3>Add mobile model</h3><label>Brand</label><select id="ab">${brandOpts()}</select><label>Model</label><input id="am"><label>Base sensitivity</label><input id="av" type="number" value="90"><p><button class="btn sm" data-a="add">ADD</button></p></div>
+<div class="card"><h3>Demo settings</h3><div class="row">Aimbot demo ${sw('f1',flags.aim)}</div><div class="row">Wallhack demo ${sw('f2',flags.wall)}</div><h3>Website content</h3><label>Latest updates (one per line)</label><textarea id="nw" rows="4">${esc(news.join('\n'))}</textarea><p><button class="btn sm" data-a="news">SAVE</button></p></div></div>
+<div class="card" style="overflow:auto"><h3>Models and sensitivity</h3><table>${Object.keys(db).map(b=>Object.keys(db[b]).map(m=>`<tr><td>${b}</td><td>${esc(m)}</td><td><input type="number" value="${db[b][m]}" data-b="${b}" data-m="${esc(m)}"></td><td><button class="btn sm" data-a="del" data-b="${b}" data-m="${esc(m)}">DELETE</button></td></tr>`).join('')).join('')}</table></div>
+<div class="card" style="margin-top:14px;overflow:auto"><h3>User accounts</h3><table>${users.map((u,i)=>`<tr><td>${esc(u.u)}</td><td>${esc(u.e)}</td><td>${u.admin?'Admin':'Player'}</td><td>${u.admin?'':`<button class="btn sm" data-a="du" data-i="${i}">DELETE</button>`}</td></tr>`).join('')||'<tr><td>No users</td></tr>'}</table></div>`,()=>{
+$('#f1').onclick=e=>{e.target.classList.toggle('on');flags.aim=+e.target.classList.contains('on');sv()};$('#f2').onclick=e=>{e.target.classList.toggle('on');flags.wall=+e.target.classList.contains('on');sv()};
+document.querySelectorAll('td input[data-b]').forEach(i=>i.onchange=()=>{db[i.dataset.b][i.dataset.m]=Math.max(0,Math.min(200,+i.value||0));sv();toast('Value saved')});
+$('#mn').onclick=e=>{const d=e.target.dataset;if(!d.a)return;if(d.a=='add'){const m=$('#am').value.trim();if(!m)return toast('Enter a model name');db[$('#ab').value][m]=Math.max(0,Math.min(200,+$('#av').value||90))}
+if(d.a=='del')delete db[d.b][d.m];if(d.a=='du')users.splice(+d.i,1);if(d.a=='news')news=$('#nw').value.split('\n').map(s=>s.trim()).filter(Boolean);sv();toast('Updated');go()}}],
+login:[()=>`<div class="card" style="max-width:420px;margin:auto"><h2>Login</h2><label>Username</label><input id="u" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password"><p><button class="btn" id="go">LOGIN</button> <button class="btn" id="gs">GUEST</button></p><p class="m">No account? <a href="#register">Register</a></p></div>`,()=>{
+$('#go').onclick=async()=>{const u=users.find(x=>x.u.toLowerCase()==$('#u').value.trim().toLowerCase());if(u&&u.h==await H($('#p').value)){me={u:u.u,e:u.e,admin:u.admin};Wr('hhp_me',me);toast('Welcome back, '+u.u);location.hash='dashboard'}else toast('Invalid username or password')};
+$('#gs').onclick=()=>{me={u:'Guest'};Wr('hhp_me',me);location.hash='dashboard'}}],
+register:[()=>`<div class="card" style="max-width:420px;margin:auto"><h2>Register</h2><label>Username</label><input id="u"><label>Email</label><input id="e" type="email"><label>Password (6+ characters)</label><input id="p" type="password" autocomplete="new-password"><p><button class="btn" id="go">CREATE ACCOUNT</button></p><p class="m">Demo only: accounts live in this browser. The first account becomes the local admin.</p></div>`,()=>{
+$('#go').onclick=async()=>{const u=$('#u').value.trim(),e=$('#e').value.trim(),p=$('#p').value;if(u.length<3||!/^\S+@\S+\.\S+$/.test(e)||p.length<6)return toast('Check username, email and password length');if(users.some(x=>x.u.toLowerCase()==u.toLowerCase()))return toast('Username taken');
+const a=!users.length;users.push({u,e,h:await H(p),admin:a});sv();me={u,e,admin:a};Wr('hhp_me',me);toast('Account created');location.hash='dashboard'}}],
+logout:[()=>'',()=>{me=null;Wr('hhp_me',null);toast('Logged out');location.hash='home'}]};
+Object.keys(TX).forEach(k=>P[k]=[()=>`<div class="card"><h2>${k=='about'?'About Us':k=='contact'?'Contact Us':k=='privacy'?'Privacy Policy':k=='terms'?'Terms and Conditions':'Disclaimer'}</h2><p>${TX[k]}</p></div>`]);
+
+function go(){let r=location.hash.slice(1)||'home';if(!P[r])r='home';
+if(!OPEN.includes(r)&&r!='logout'&&!me){toast('Please login first');r='login'}if(r=='admin'&&!(me&&me.admin))r='dashboard';
+$('#app').classList.toggle('noside',OPEN.includes(r));$('#mn').onclick=null;$('#mn').innerHTML=P[r][0]();P[r][1]&&P[r][1]();
+const L=F.map(f=>[f[0],f[2]]);const nav=[['dashboard','Dashboard'],['aimbot','Aimbot Demo'],['wallhack','Wallhack Visual Demo'],['training','Headshot Training'],['sens','Sensitivity Settings'],['dpi','DPI Calculator'],['compat','Mobile Compatibility'],['profile','User Profile'],['settings','Settings']];
+if(me&&me.admin)nav.push(['admin','Admin Panel']);nav.push(['logout','Logout']);
+$('#sd').innerHTML=nav.map(n=>`<a href="#${n[0]}" class="${n[0]==r?'on':''}">${n[1]}</a>`).join('');$('#sd').classList.remove('o');
+$('#acct').innerHTML=me?`<a href="#profile">👤 ${esc(me.u)}</a>`:'<a href="#login">Login</a> · <a href="#register">Register</a>';scrollTo(0,0)}
+$('#bg').onclick=()=>$('#sd').classList.toggle('o');addEventListener('hashchange',go);
+applyPref();go();setTimeout(()=>{$('#ld').style.opacity=0;setTimeout(()=>$('#ld').remove(),500)},1200);
+</script></body></html>
